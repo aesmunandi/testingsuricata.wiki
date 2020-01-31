@@ -1,24 +1,24 @@
 Suricata adalah IDS, IPS dan monitoring engine untuk jaringan yang berkinerja tinggi. Suricata adalah open source dan dimiliki oleh masyarakat yang dikelola yayasan non-profit, Open Information Security Foundation (OISF). Suricata dikembangkan oleh OISF dan vendor pendukungnya.
 
-Siapkan berbagai aplikasi pendukung sebelum menginstalasi suricata. apt-get update sudo apt-get -y install libpcre3 libpcre3-dbg libpcre3-dev \ build-essential autoconf automake libtool libpcap-dev libnet1-dev \ libyaml-0-2 libyaml-dev zlib1g zlib1g-dev libcap-ng-dev libcap-ng0 \ make libmagic-dev
+1. Siapkan berbagai aplikasi pendukung sebelum menginstalasi suricata. `apt-get update sudo apt-get -y install libpcre3 libpcre3-dbg libpcre3-dev \ build-essential autoconf automake libtool libpcap-dev libnet1-dev \ libyaml-0-2 libyaml-dev zlib1g zlib1g-dev libcap-ng-dev libcap-ng0 \ make libmagic-dev`
 
-Install Suricata apt-get install suricata –y
+2. Install Suricata `apt-get install suricata –y`
 
-Ketika proses selesai, untuk dapat melihat versi suricata masukan perintah berikut: sudo suricata --build-info
+3. Ketika proses selesai, untuk dapat melihat versi suricata masukan perintah berikut: `sudo suricata --build-info`
 
-Untuk mengecek suricata sudah terinstal/sudah aktif masukan perintah berikut: sudo systemctl status suricata
+4. Untuk mengecek suricata sudah terinstal/sudah aktif masukan perintah berikut:` sudo systemctl status suricata`
 
-Sekarang kita perlu membuat file dokumen teks kosong untuk bernama local.rules di dalam folder aturan suricata touch /etc/suricata/rules/local.rules
+5. Sekarang kita perlu membuat file dokumen teks kosong untuk bernama local.rules di dalam folder aturan suricata `touch /etc/suricata/rules/local.rules`
 
-Setelah itu buka file konfigurasi menggunakan nano untuk membuat beberapa perubahan di dalamnya. nano /etc/suricata/suricata.yaml
+6. Setelah itu buka file konfigurasi menggunakan nano untuk membuat beberapa perubahan di dalamnya. `nano /etc/suricata/suricata.yaml`
 
-Di sini kami telah menetapkan HOME_NET 139.180.219.239. Jika sudah tekah CTRL+X , Y dan ENTER . untuk menyimpan konfigurasi
+7. Di sini kami telah menetapkan HOME_NET 139.180.219.239. Jika sudah tekah CTRL+X , Y dan ENTER . untuk menyimpan konfigurasi
 
-Sekarang buka file local.rules untuk menambahkan aturan penyaringan jaringan. nano /etc/suricata/rules/local.rules
+8. Sekarang buka file local.rules untuk menambahkan aturan penyaringan jaringan. `nano /etc/suricata/rules/local.rules`
 
-Kemudian masukan script dibawah ini kemudian simpan alert icmp any any -> 192.168.1.111 any (msg: “ICMP detected”; sid:10000001;)
+9. Kemudian masukan script dibawah ini kemudian simpan `alert icmp any any -> 192.168.1.111 any (msg: “ICMP detected”; sid:10000001;)`
 
-Sekarang jalankan perintah berikut untuk membuat GRO (Generic receive offload) dinonaktifkan pada interface tertentu dengan bantuan Ethtool. ethtool -K ens3 gro off
+10. Sekarang jalankan perintah berikut untuk membuat GRO (Generic receive offload) dinonaktifkan pada interface tertentu dengan bantuan Ethtool. `ethtool -K ens3 gro off`
 
-Masukan preintah dibawah ini untuk menghidupkan NIDS mode di suricata suricata -c /etc/suricata/suricata.yaml -i ens3
+11. Masukan preintah dibawah ini untuk menghidupkan NIDS mode di suricata `suricata -c /etc/suricata/suricata.yaml -i ens3`
 
